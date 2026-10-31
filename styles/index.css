@@ -1,0 +1,303 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-ink: #070b16;
+  --color-ink-2: #0d1424;
+  --color-surface: #111c30;
+  --color-accent: #4f8cff;
+  --color-accent-soft: #7fadff;
+  --color-accent-2: #8b5cf6;
+  --color-cyan: #5ad7ff;
+  --color-text: #f5f7fa;
+  --color-muted: #a4aec0;
+  --color-line: rgb(255 255 255 / 0.1);
+  --font-sans: var(--font-albert), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --shadow-focus: 0 0 0 2px var(--color-accent-soft), 0 0 26px 2px rgb(79 140 255 / 0.5);
+  --shadow-soft: 0 18px 50px -20px rgb(0 0 0 / 0.8);
+  --ease-console: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@layer base {
+  html {
+    background: var(--color-ink);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;
+    scrollbar-gutter: stable;
+    scrollbar-color: rgb(255 255 255 / 0.18) transparent;
+  }
+  body {
+    overflow-x: clip;
+    min-height: 100svh;
+    background: var(--color-ink);
+  }
+  button,
+  [role='tab'] {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent-soft);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  section:focus {
+    outline: none;
+  }
+  dialog {
+    color: inherit;
+    background: transparent;
+    max-width: none;
+    max-height: none;
+  }
+  dialog::backdrop {
+    background: rgb(4 7 15 / 0.72);
+    backdrop-filter: blur(8px);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .eyebrow {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 3rem;
+    padding: 0 1.6rem;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.975rem;
+    white-space: nowrap;
+    transition:
+      transform 0.25s var(--ease-console),
+      box-shadow 0.25s var(--ease-console),
+      background-color 0.2s;
+  }
+  .btn:hover {
+    transform: translateY(-1px) scale(1.015);
+  }
+  .btn:focus-visible {
+    outline: none;
+    box-shadow: var(--shadow-focus);
+    border-radius: 999px;
+  }
+  .btn-primary {
+    background: var(--color-text);
+    color: #0a0f1c;
+  }
+  .btn-primary:hover {
+    box-shadow: 0 0 30px rgb(127 173 255 / 0.45);
+  }
+  .btn-ghost {
+    background: rgb(17 28 48 / 0.62);
+    border: 1px solid rgb(255 255 255 / 0.16);
+    color: var(--color-text);
+    backdrop-filter: blur(10px);
+  }
+  .btn-ghost:hover {
+    background: rgb(30 44 72 / 0.8);
+  }
+  .icon-btn {
+    display: inline-grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 999px;
+    color: var(--color-text);
+    transition:
+      background-color 0.2s,
+      color 0.2s;
+  }
+  .icon-btn:hover {
+    background: rgb(255 255 255 / 0.08);
+  }
+  .icon-btn:focus-visible {
+    border-radius: 999px;
+  }
+  .icon-btn[aria-disabled='true'] {
+    color: rgb(164 174 192 / 0.5);
+    cursor: not-allowed;
+  }
+  .icon-btn[aria-disabled='true']:hover {
+    background: none;
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    color: var(--color-text);
+  }
+  .chip-icon {
+    display: grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.07);
+    border: 1px solid var(--color-line);
+  }
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.28rem 0.7rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    color: var(--color-text);
+    background: rgb(255 255 255 / 0.05);
+    border: 1px solid var(--color-line);
+  }
+  .panel {
+    background: linear-gradient(180deg, rgb(17 28 48 / 0.72), rgb(13 20 36 / 0.72));
+    border: 1px solid var(--color-line);
+    border-radius: 1.25rem;
+  }
+  .field {
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.7rem 0.95rem;
+    border-radius: 0.8rem;
+    background: rgb(7 11 22 / 0.65);
+    border: 1px solid rgb(255 255 255 / 0.14);
+    color: var(--color-text);
+    transition:
+      border-color 0.2s,
+      box-shadow 0.2s;
+  }
+  .field::placeholder {
+    color: rgb(164 174 192 / 0.72);
+  }
+  .field:focus-visible {
+    outline: none;
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px rgb(79 140 255 / 0.25);
+  }
+  .field[aria-invalid='true'] {
+    border-color: #ff8080;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* The selection ring shared by every selectable surface. */
+.selection-indicator {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: var(--shadow-focus);
+  opacity: 0;
+  transition: opacity 0.25s var(--ease-console);
+}
+[aria-current='true'] > .selection-indicator {
+  opacity: 1;
+}
+
+/* Project card: only transform and shadow animate, so moving through the row stays on the compositor. */
+.project-card {
+  transition:
+    transform 0.32s var(--ease-console),
+    box-shadow 0.32s var(--ease-console),
+    border-color 0.2s;
+}
+.project-card:hover {
+  transform: translateY(-3px);
+  border-color: rgb(255 255 255 / 0.28);
+}
+.project-card[aria-current='true'] {
+  transform: scale(1.035);
+  border-color: var(--color-accent-soft);
+  z-index: 2;
+}
+.project-card:focus-visible {
+  outline: none;
+  box-shadow: var(--shadow-focus);
+}
+.project-card img {
+  transition: transform 0.6s var(--ease-console);
+}
+.project-card[aria-current='true'] img {
+  transform: scale(1.04);
+}
+
+/* Boot sequence: decorative, never blocks input, plays once per session. */
+.boot {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  background: var(--color-ink);
+  animation: boot-out 0.55s 0.95s var(--ease-console) forwards;
+}
+.boot-mark {
+  font-size: clamp(1.4rem, 3vw, 2.2rem);
+  letter-spacing: 0.34em;
+  font-weight: 500;
+  padding-left: 0.34em;
+  background: linear-gradient(100deg, rgb(245 247 250 / 0.25) 30%, #fff 50%, rgb(245 247 250 / 0.25) 70%);
+  background-size: 260% 100%;
+  background-clip: text;
+  color: transparent;
+  animation:
+    boot-in 0.5s var(--ease-console) both,
+    boot-sweep 1.2s 0.1s ease-out both;
+}
+@keyframes boot-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+@keyframes boot-sweep {
+  from {
+    background-position: 110% 0;
+  }
+  to {
+    background-position: -40% 0;
+  }
+}
+@keyframes boot-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+}
+.dialog-enter {
+  animation: dialog-in 0.28s var(--ease-console);
+}

@@ -1,0 +1,44 @@
+<!doctype html>
+<meta charset="utf-8" />
+<style>
+  * { box-sizing: border-box; margin: 0 }
+  body { width: 1600px; height: 900px; background: linear-gradient(135deg, #0b1324, #0a1020 60%, #120f2c); color: #eef2fb; font: 500 26px/1.3 -apple-system, 'Helvetica Neue', sans-serif; display: grid; grid-template-columns: 270px 1fr 400px; overflow: hidden }
+  aside { border-right: 2px solid #ffffff14; padding: 44px 26px; background: #0b111f }
+  .brand { display: flex; gap: 14px; align-items: center; font-size: 30px; font-weight: 600; margin-bottom: 44px }
+  .dot { width: 38px; height: 38px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #a6c8ff, #4f8cff 60%, #3158ad) }
+  .nav div { padding: 16px 20px; border-radius: 14px; color: #93a0b8; font-size: 25px; margin-bottom: 8px; display: flex; gap: 16px; align-items: center }
+  .nav div::before { content: ''; width: 22px; height: 22px; border-radius: 6px; border: 3px solid currentColor }
+  .nav .on { background: #1a2a4a; color: #fff }
+  main { padding: 110px 66px 40px; text-align: center }
+  h1 { font-size: 52px; font-weight: 600; margin-bottom: 42px; letter-spacing: -.5px }
+  .ask { display: flex; height: 92px; border-radius: 20px; border: 2px solid #4f8cff99; background: #0f1a30; align-items: center; padding-left: 30px; color: #8d9bb5; text-align: left; font-size: 28px; overflow: hidden; margin-bottom: 52px }
+  .ask b { margin-left: auto; width: 92px; height: 100%; background: #4f8cff; display: grid; place-items: center; color: white; font-size: 40px }
+  .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px }
+  .tile { border: 2px solid #ffffff17; background: #111b30; border-radius: 22px; padding: 38px 16px; font-size: 25px }
+  .tile i { display: block; width: 58px; height: 58px; margin: 0 auto 22px; border-radius: 16px; border: 4px solid #8bb2ff }
+  .tile small { display: block; color: #8290aa; font-size: 20px; margin-top: 8px }
+  section { margin: 44px 40px 44px 0; border: 2px solid #ffffff17; border-radius: 24px; background: #101a2e; padding: 34px 28px }
+  h2 { font-size: 30px; font-weight: 600; margin-bottom: 34px }
+  .doc { display: flex; gap: 20px; align-items: center; margin-bottom: 40px; font-size: 25px }
+  .doc i { flex: none; width: 54px; height: 66px; border-radius: 8px }
+  .doc small { display: block; color: #8290aa; font-size: 20px; margin-top: 6px }
+</style>
+<aside>
+  <div class="brand"><span class="dot"></span>Assistant</div>
+  <div class="nav"><div class="on">Home</div><div>Documents</div><div>Chat</div><div>Knowledge</div><div>Settings</div></div>
+</aside>
+<main>
+  <h1>Ask anything about your documents</h1>
+  <div class="ask">How can I help you explore today?<b>→</b></div>
+  <div class="tiles">
+    <div class="tile"><i></i>Add documents<small>Bring your sources</small></div>
+    <div class="tile"><i style="border-radius:50%"></i>Ask questions<small>In plain language</small></div>
+    <div class="tile"><i style="transform:rotate(45deg) scale(.8)"></i>Trace answers<small>Back to the source</small></div>
+  </div>
+</main>
+<section>
+  <h2>Sources</h2>
+  <div class="doc"><i style="background:#e5484d"></i><div>Sample report<small>Illustrative</small></div></div>
+  <div class="doc"><i style="background:#4f8cff"></i><div>Sample roadmap<small>Illustrative</small></div></div>
+  <div class="doc"><i style="background:#30a46c"></i><div>Sample notes<small>Illustrative</small></div></div>
+</section>
